@@ -1,0 +1,36 @@
+package com.cafe.cafe.domain;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import org.hibernate.annotations.UuidGenerator;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class Settlement {
+
+    @Id
+    @UuidGenerator(style = UuidGenerator.Style.VERSION_7)
+    @Column(name = "settlement_id")
+    private UUID id;
+
+    @Column(name = "settlement_date",unique = true, nullable = false)
+    private LocalDate settlementDate;
+
+    @Column(name = "total_quantity", nullable = false)
+    private int totalQuantity;
+
+    @Column(nullable = false)
+    private boolean takeout;
+
+    @Column(name = "created_at", nullable = false)
+    private LocalDateTime createDate;
+}
