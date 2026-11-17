@@ -1,0 +1,139 @@
+/* ===== 공통 (모든 화면에서 같이 씀) ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: #e9eeeb;
+  color: #000;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 420px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #f5f7f5;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 상단 헤더 */
+.header {
+  height: 80px;
+  padding: 0 24px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+}
+.brand { display: flex; align-items: center; gap: 9px; }
+.brand-symbol {
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  background: #00704a;
+  display: flex; align-items: center; justify-content: center;
+}
+.brand-symbol img { width: 20px; height: 20px; display: block; }
+.brand-name { font-size: 22px; font-weight: 700; }
+
+/* 알약 모양 배지 (체험 매장, 정상/부족, 필터 탭) */
+.pill {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: none;
+  font-family: inherit;
+  line-height: 1.5;
+}
+.pill-gray    { background: #e9eeeb; color: #6c7771; }
+.pill-green   { background: #eff5f1; color: #00704a; }
+.pill-orange  { background: #fff2e7; color: #9b4d20; }
+button.pill   { cursor: pointer; }
+
+/* 본문 */
+.content {
+  flex: 1;
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.page-heading { display: flex; flex-direction: column; gap: 7px; }
+.page-title { font-size: 27px; font-weight: 700; }
+.page-desc  { font-size: 13px; color: #6c7771; }
+
+.section { display: flex; flex-direction: column; gap: 12px; }
+.section-title { font-size: 18px; font-weight: 700; }
+
+/* 정산 완료 배너 */
+.banner {
+  display: flex; align-items: center; gap: 8px;
+  padding: 13px;
+  border-radius: 12px;
+  background: #eff5f1;
+  color: #00704a;
+  font-size: 12px;
+  font-weight: 500;
+}
+.banner img { width: 17px; height: 17px; display: block; }
+
+.hidden { display: none !important; }
+
+/* 하단 탭 네비게이션 */
+.nav {
+  display: flex;
+  padding: 14px 16px 22px;
+  background: #fff;
+  border-top: 1px solid #e3e9e5;
+  position: sticky;
+  bottom: 0;
+}
+.nav-item {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  font-size: 11px;
+  color: #6c7771;
+  text-decoration: none;
+}
+.nav-item img { width: 21px; height: 21px; display: block; }
+.nav-item.active { color: #00704a; font-weight: 700; }
+
+/* ===== 04 재료별 재고 ===== */
+.filters { display: flex; gap: 8px; }
+
+.stock-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 0 16px;
+}
+.stock-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 0;
+}
+.stock-row + .stock-row { border-top: 1px solid #e3e9e5; }
+
+.material-symbol {
+  width: 38px; height: 38px; flex-shrink: 0;
+  border-radius: 12px;
+  background: #eff5f1;
+  display: flex; align-items: center; justify-content: center;
+}
+.material-symbol img { width: 19px; height: 19px; display: block; }
+
+.material-details { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.name-status { display: flex; align-items: center; gap: 8px; }
+.material-name { font-size: 14px; font-weight: 700; }
+
+.stock-line { display: flex; align-items: baseline; gap: 9px; white-space: nowrap; }
+.stock-amount { font-size: 19px; font-weight: 700; }
+.stock-amount.shortage { color: #9b4d20; }
+.stock-safe { font-size: 10px; color: #6c7771; }
+
+.empty-message {
+  padding: 32px 0;
+  text-align: center;
+  font-size: 13px;
+  color: #6c7771;
+}

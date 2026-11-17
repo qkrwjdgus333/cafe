@@ -1,0 +1,15 @@
+package com.cafe.cafe.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+// HTML 화면을 돌려주는 컨트롤러 (JSON을 주는 @RestController와 구분)
+@Controller
+public class PageController {
+
+    // 04 재료별 재고 → templates/ingredients.html
+    @GetMapping("/ingredients")
+    public String ingredients() {
+        return "ingredients";
+    }
+}
