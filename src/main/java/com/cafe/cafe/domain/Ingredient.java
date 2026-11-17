@@ -33,4 +33,12 @@ public class Ingredient {
 
     @Column(nullable = false)
     private int safeAmount;
+
+    public boolean isShortage() {
+        return (this.amount < this.safeAmount) ? true : false;
+    }
+
+    public StockStatus stockStatus(){
+        return isShortage() ? StockStatus.SHORTAGE : StockStatus.NORMAL;
+    }
 }
