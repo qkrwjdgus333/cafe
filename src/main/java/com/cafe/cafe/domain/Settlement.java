@@ -31,6 +31,6 @@ public class Settlement {
     @Column(nullable = false)
     private boolean takeout;
 
-    @Column(name = "created_at", nullable = false)
-    private LocalDateTime createDate;
+    @Column(name = "settled_at", nullable = false)
+    private LocalDateTime settledAt;
 }
