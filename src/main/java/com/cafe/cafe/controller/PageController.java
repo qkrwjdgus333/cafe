@@ -7,6 +7,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class PageController {
 
+    // 01 재고 현황 대시보드 → templates/dashboard.html
+    @GetMapping("/")
+    public String dashboard() {
+        return "dashboard";
+    }
+
     // 04 재료별 재고 → templates/ingredients.html
     @GetMapping("/ingredients")
     public String ingredients() {

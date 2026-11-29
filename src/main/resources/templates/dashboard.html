@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>재고 현황 - 모아</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" th:href="@{/css/app.css}" href="/css/app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <div class="brand">
+      <div class="brand-symbol"><img th:src="@{/icons/sprout.svg}" src="/icons/sprout.svg" alt=""></div>
+      <span class="brand-name">모아</span>
+      <span class="pill pill-gray">체험 매장</span>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <!-- 재고 상태 카드: 부족 재료가 있으면 .shortage(주황)로 바뀜 -->
+    <section id="overview" class="overview">
+      <div class="overview-heading">
+        <span>재고 상태</span>
+        <img id="overview-icon" th:src="@{/icons/circle-check-white.svg}" src="/icons/circle-check-white.svg" alt="">
+      </div>
+      <div class="overview-message">
+        <p id="overview-title" class="overview-title">&nbsp;</p>
+        <p id="overview-sub" class="overview-sub">&nbsp;</p>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <span class="metric-label">관리 중인 재료</span>
+          <span id="ingredient-count" class="metric-value">-</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">부족한 재료</span>
+          <span id="shortage-count" class="metric-value">-</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 오늘 마감 정산 카드 -->
+    <section class="reminder">
+      <img th:src="@{/icons/clipboard-list.svg}" src="/icons/clipboard-list.svg" alt="">
+      <div class="reminder-copy">
+        <span class="reminder-title">오늘 마감 정산</span>
+        <span class="reminder-sub">판매량 입력 후 반영</span>
+      </div>
+      <span id="today-badge" class="pill pill-gray">미완료</span>
+    </section>
+
+    <!-- 재고 현황 미리보기 -->
+    <section class="section preview-section">
+      <div class="section-heading">
+        <h2 class="section-title">재고 현황</h2>
+        <a class="section-link" th:href="@{/ingredients}" href="/ingredients">
+          전체 재료
+          <img th:src="@{/icons/chevron-right.svg}" src="/icons/chevron-right.svg" alt="">
+        </a>
+      </div>
+      <div id="preview-list" class="preview-card"></div>
+      <p id="last-applied" class="last-applied">&nbsp;</p>
+    </section>
+
+    <a class="primary-button" th:href="@{/settlement}" href="/settlement">
+      마감 정산하기
+      <img th:src="@{/icons/arrow-right.svg}" src="/icons/arrow-right.svg" alt="">
+    </a>
+  </main>
+
+  <nav class="nav">
+    <a class="nav-item active" th:href="@{/}" href="/">
+      <img th:src="@{/icons/layout-dashboard-active.svg}" src="/icons/layout-dashboard-active.svg" alt="">
+      재고 현황
+    </a>
+    <a class="nav-item" th:href="@{/settlement}" href="/settlement">
+      <img th:src="@{/icons/clipboard-check.svg}" src="/icons/clipboard-check.svg" alt="">
+      마감 정산
+    </a>
+    <a class="nav-item" th:href="@{/ingredients}" href="/ingredients">
+      <img th:src="@{/icons/package.svg}" src="/icons/package.svg" alt="">
+      재료 재고
+    </a>
+  </nav>
+</div>
+
+<script th:src="@{/js/common.js}" src="/js/common.js"></script>
+<script th:src="@{/js/dashboard.js}" src="/js/dashboard.js"></script>
+</body>
+</html>
