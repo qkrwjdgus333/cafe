@@ -205,3 +205,99 @@ button.pill   { cursor: pointer; }
   text-decoration: none;
 }
 .primary-button img { width: 18px; height: 18px; display: block; }
+
+/* ===== 02 마감 정산 판매량 입력 ===== */
+.progress { display: flex; align-items: center; gap: 12px; }
+.progress-line { width: 32px; height: 1px; background: #e3e9e5; }
+.progress-next { font-size: 12px; color: #6c7771; }
+
+.date-card {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px;
+  background: #fff;
+  border-radius: 12px;
+  position: relative;
+}
+.date-card > img { width: 19px; height: 19px; display: block; }
+.date-value { font-size: 13px; font-weight: 700; }
+.date-action {
+  margin-left: auto;
+  background: none; border: none; cursor: pointer;
+  font-family: inherit; font-size: 12px; color: #00704a;
+}
+/* 날짜 선택용 input: 화면에는 안 보이고, "날짜 수정"을 누르면 달력만 뜸 */
+.date-input { position: absolute; right: 14px; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0; }
+
+.menu-heading { display: flex; justify-content: space-between; align-items: flex-start; }
+.menu-heading h2 { font-size: 17px; font-weight: 700; }
+.menu-count { font-size: 12px; color: #6c7771; }
+.menu-list { display: flex; flex-direction: column; gap: 12px; }
+
+.menu-card {
+  display: flex; flex-direction: column; gap: 17px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e3e9e5;
+  border-radius: 18px;
+}
+.menu-info { display: flex; align-items: center; gap: 13px; }
+.menu-photo {
+  width: 58px; height: 58px; flex-shrink: 0;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #eff5f1;
+  display: block;
+}
+.menu-details { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.menu-name { font-size: 16px; font-weight: 700; }
+.menu-recipe { font-size: 11px; color: #6c7771; }
+
+.quantity-row { display: flex; justify-content: space-between; align-items: center; }
+.quantity-label { font-size: 13px; font-weight: 500; }
+.stepper {
+  display: flex; align-items: center;
+  height: 46px;
+  border: 1px solid #e3e9e5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.stepper-button {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: none; border: none; cursor: pointer;
+}
+.stepper-button img { width: 17px; height: 17px; display: block; }
+.stepper-value {
+  width: 74px; height: 44px;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  background: #eff5f1;
+}
+.stepper-value input {
+  width: 40px;
+  border: none; background: transparent; outline: none;
+  text-align: right;
+  font-family: inherit; font-size: 22px; font-weight: 700;
+  -moz-appearance: textfield;
+}
+.stepper-value input::-webkit-outer-spin-button,
+.stepper-value input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.stepper-unit { font-size: 12px; color: #6c7771; }
+
+/* 포장 체크 (피그마에 없어 명세서 기준으로 추가) */
+.takeout-card {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #e3e9e5;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.takeout-card input { width: 18px; height: 18px; accent-color: #00704a; }
+.takeout-copy { display: flex; flex-direction: column; gap: 2px; }
+.takeout-title { font-size: 13px; font-weight: 700; }
+.takeout-sub { font-size: 11px; color: #6c7771; }
+
+.submit-area { display: flex; flex-direction: column; gap: 10px; }
+button.primary-button { width: 100%; cursor: pointer; font-family: inherit; }
+.primary-button:disabled { background: #b8c4bd; border-color: #b8c4bd; cursor: not-allowed; }
+.submit-hint { font-size: 11px; color: #6c7771; text-align: center; }
