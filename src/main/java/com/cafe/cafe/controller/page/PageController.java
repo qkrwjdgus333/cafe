@@ -1,4 +1,4 @@
-package com.cafe.cafe.controller;
+package com.cafe.cafe.controller.page;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,6 +11,12 @@ public class PageController {
     @GetMapping("/")
     public String dashboard() {
         return "dashboard";
+    }
+
+    // 02 마감 정산 판매량 입력 -> templates/settlement.html
+    @GetMapping("/settlement")
+    public String settlement(){
+        return "settlement";
     }
 
     // 04 재료별 재고 → templates/ingredients.html
