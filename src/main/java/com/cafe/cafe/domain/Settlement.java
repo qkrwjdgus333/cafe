@@ -29,8 +29,8 @@ public class Settlement {
     @Column(name = "settlement_date",unique = true, nullable = false)
     private LocalDate settlementDate;
 
-    @Column(name = "created_at", nullable = false)
-    private LocalDateTime createDate;
+    @Column(nullable = false)
+    private LocalDateTime settledAt;
 
     @OneToMany(mappedBy = "settlement", cascade = CascadeType.ALL)
     private List<SettlementItem> items = new ArrayList<>();
