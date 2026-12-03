@@ -22,10 +22,11 @@ public class IngredientService {
     private final SettlementRepository settlementRepository;
 
     public IngredientListResponse getIngredients(IngredientFilter filter){
-        List<Ingredient> ingredients = ingredientRepository.findAllByOrderByIdAsc();
+        List<Ingredient> ingredients = (filter == IngredientFilter.SHORTAGE)
+                ? ingredientRepository.findShortageIngredients()
+                : ingredientRepository.findAllByOrderByIdAsc();
 
         List<IngredientResponse> responses = ingredients.stream()
-                .filter(ingredient -> filter == IngredientFilter.ALL || ingredient.isShortage())   // ①
                 .map(IngredientResponse::from)
                 .toList();
 

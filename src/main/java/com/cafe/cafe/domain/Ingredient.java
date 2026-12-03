@@ -35,7 +35,7 @@ public class Ingredient {
     private int safeAmount;
 
     public boolean isShortage() {
-        return (this.amount < this.safeAmount) ? true : false;
+        return this.amount < this.safeAmount;
     }
 
     public StockStatus stockStatus(){
