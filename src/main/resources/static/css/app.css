@@ -137,3 +137,71 @@ button.pill   { cursor: pointer; }
   font-size: 13px;
   color: #6c7771;
 }
+
+/* ===== 01 재고 현황 대시보드 ===== */
+.overview {
+  background: #00704a;
+  border-radius: 18px;
+  padding: 22px;
+  display: flex; flex-direction: column; gap: 21px;
+  color: #fff;
+}
+.overview.shortage { background: #9b4d20; }
+.overview-heading { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 500; }
+.overview-heading img { width: 22px; height: 22px; display: block; }
+.overview-message { display: flex; flex-direction: column; gap: 4px; }
+.overview-title { font-size: 23px; font-weight: 700; }
+.overview-sub { font-size: 12px; color: #d9ede2; }
+.overview.shortage .overview-sub,
+.overview.shortage .metric-label { color: #f5ddcc; }
+.metrics { display: flex; gap: 24px; }
+.metric { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.metric-label { font-size: 11px; color: #d9ede2; }
+.metric-value { font-size: 26px; font-weight: 700; }
+
+.reminder {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e3e9e5;
+  border-radius: 12px;
+}
+.reminder > img { width: 24px; height: 24px; display: block; }
+.reminder-copy { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.reminder-title { font-size: 14px; font-weight: 700; }
+.reminder-sub { font-size: 11px; color: #6c7771; }
+
+.section-heading { display: flex; justify-content: space-between; align-items: center; }
+.section-link {
+  display: flex; align-items: center; gap: 3px;
+  font-size: 12px; font-weight: 700; color: #00704a; text-decoration: none;
+}
+.section-link img { width: 14px; height: 14px; display: block; }
+.preview-section { gap: 10px; }
+
+.preview-card { background: #fff; border-radius: 18px; padding: 2px 16px; }
+.preview-row { display: flex; align-items: center; gap: 12px; padding: 14px 0; }
+.preview-row + .preview-row { border-top: 1px solid #e3e9e5; }
+.preview-row .material-symbol { width: 40px; height: 40px; }
+.preview-row .material-symbol img { width: 20px; height: 20px; }
+.preview-details { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.space-between { display: flex; justify-content: space-between; align-items: center; }
+.preview-amount-line { display: flex; justify-content: space-between; align-items: baseline; white-space: nowrap; }
+
+.level-bar { height: 4px; border-radius: 2px; background: #e9eeeb; overflow: hidden; }
+.level-fill { height: 4px; border-radius: 2px; background: #00704a; }
+.level-fill.shortage { background: #9b4d20; }
+
+.last-applied { font-size: 11px; color: #6c7771; }
+
+.primary-button {
+  height: 52px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: #00704a;
+  border: 1px solid #00704a;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 15px; font-weight: 700;
+  text-decoration: none;
+}
+.primary-button img { width: 18px; height: 18px; display: block; }
