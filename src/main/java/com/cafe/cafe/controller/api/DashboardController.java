@@ -1,4 +1,4 @@
-package com.cafe.cafe.controller;
+package com.cafe.cafe.controller.api;
 
 import com.cafe.cafe.dto.DashboardResponse;
 import com.cafe.cafe.service.DashboardService;

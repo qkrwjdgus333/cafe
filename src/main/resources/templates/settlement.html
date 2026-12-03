@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마감 정산 - 모아</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" th:href="@{/css/app.css}" href="/css/app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <div class="brand">
+      <div class="brand-symbol"><img th:src="@{/icons/sprout.svg}" src="/icons/sprout.svg" alt=""></div>
+      <span class="brand-name">모아</span>
+      <span class="pill pill-gray">체험 매장</span>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="page-heading">
+      <h1 class="page-title">오늘 판매량 입력</h1>
+      <p class="page-desc">판매량 × 재료 소모량 × 1.05로 차감합니다.</p>
+    </div>
+
+    <div class="progress">
+      <span class="pill pill-green">1 판매량 입력</span>
+      <span class="progress-line"></span>
+      <span class="progress-next">2. 정산 완료</span>
+    </div>
+
+    <!-- 판매 날짜: 기본은 오늘, "날짜 수정"으로 변경 (미래 날짜는 선택 불가) -->
+    <div class="date-card">
+      <img th:src="@{/icons/calendar-days.svg}" src="/icons/calendar-days.svg" alt="">
+      <span id="date-value" class="date-value"></span>
+      <button id="date-action" type="button" class="date-action">날짜 수정</button>
+      <input id="date-input" class="date-input" type="date" aria-label="판매 날짜">
+    </div>
+
+    <section class="section">
+      <div class="menu-heading">
+        <h2>메뉴별 수량</h2>
+        <span id="menu-count" class="menu-count"></span>
+      </div>
+      <div id="menu-list" class="menu-list"></div>
+    </section>
+
+    <!-- 포장 체크: 피그마에는 없지만 API 명세(takeout)에 맞춰 추가 -->
+    <label class="takeout-card">
+      <input id="takeout" type="checkbox">
+      <span class="takeout-copy">
+        <span id="takeout-title" class="takeout-title">전체 0잔을 포장으로 계산</span>
+        <span class="takeout-sub">컵·리드 각 1개</span>
+      </span>
+    </label>
+
+    <div class="submit-area">
+      <button id="submit" type="button" class="primary-button" disabled>
+        정산 완료
+        <img th:src="@{/icons/arrow-right.svg}" src="/icons/arrow-right.svg" alt="">
+      </button>
+      <p id="submit-hint" class="submit-hint">수량을 확인하고 반영해 주세요.</p>
+    </div>
+  </main>
+
+  <nav class="nav">
+    <a class="nav-item" th:href="@{/}" href="/">
+      <img th:src="@{/icons/layout-dashboard.svg}" src="/icons/layout-dashboard.svg" alt="">
+      재고 현황
+    </a>
+    <a class="nav-item active" th:href="@{/settlement}" href="/settlement">
+      <img th:src="@{/icons/clipboard-check-active.svg}" src="/icons/clipboard-check-active.svg" alt="">
+      마감 정산
+    </a>
+    <a class="nav-item" th:href="@{/ingredients}" href="/ingredients">
+      <img th:src="@{/icons/package.svg}" src="/icons/package.svg" alt="">
+      재료 재고
+    </a>
+  </nav>
+</div>
+
+<script th:src="@{/js/common.js}" src="/js/common.js"></script>
+<script th:src="@{/js/settlement.js}" src="/js/settlement.js"></script>
+</body>
+</html>
