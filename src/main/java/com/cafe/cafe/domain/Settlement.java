@@ -1,8 +1,10 @@
 package com.cafe.cafe.domain;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -10,6 +12,8 @@ import org.hibernate.annotations.UuidGenerator;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -25,12 +29,9 @@ public class Settlement {
     @Column(name = "settlement_date",unique = true, nullable = false)
     private LocalDate settlementDate;
 
-    @Column(name = "total_quantity", nullable = false)
-    private int totalQuantity;
-
     @Column(nullable = false)
-    private boolean takeout;
-
-    @Column(name = "settled_at", nullable = false)
     private LocalDateTime settledAt;
+
+    @OneToMany(mappedBy = "settlement", cascade = CascadeType.ALL)
+    private List<SettlementItem> items = new ArrayList<>();
 }

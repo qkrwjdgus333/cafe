@@ -17,7 +17,7 @@ public class IngredientController {
     private final IngredientService ingredientService;
 
     @GetMapping("/ingredients")
-    public IngredientListResponse getIngredients(@RequestParam(defaultValue = "ALL")IngredientFilter status){
+    public IngredientListResponse getIngredients(@RequestParam(defaultValue = "ALL") IngredientFilter status){
         return ingredientService.getIngredients(status);
     }
 
