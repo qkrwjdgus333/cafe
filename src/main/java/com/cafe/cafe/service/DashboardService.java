@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -26,11 +27,17 @@ public class DashboardService {
     public DashboardResponse getDashboard(){
         List<Ingredient> ingredients = ingredientRepository.findAllByOrderByIdAsc();
 
-        List<IngredientResponse> responses = ingredients.stream().map(IngredientResponse::from)
-                .toList();
+        List<IngredientResponse> responses = new ArrayList<>();
+        int shortageCount = 0;
 
-        int shortageCount = (int) ingredients.stream().filter(ingredient -> ingredient.isShortage())
-                .count();
+        for(Ingredient ingredient : ingredients){
+                responses.add(IngredientResponse.from(ingredient));
+                if(ingredient.isShortage()){
+                    shortageCount++;
+                }
+        }
+
+        
 
         StockStatus stockStatus = (shortageCount > 0)? StockStatus.SHORTAGE : StockStatus.NORMAL;
 
