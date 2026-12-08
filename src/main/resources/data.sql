@@ -5,8 +5,8 @@ INSERT INTO ingredient (ingredient_id, ingredient_name, ingredient_type, unit, a
                                                                                                         (UUID_TO_BIN('01a1dc74-bb00-7000-8000-000000000004'), '포장 리드', 'PACKAGING', '개', 150, 30);
 
 INSERT INTO menu (menu_id, menu_name, image_url) VALUES
-                                                     (UUID_TO_BIN('01a1dc74-bb00-7000-8000-000000000011'), '아메리카노', NULL),
-                                                     (UUID_TO_BIN('01a1dc74-bb00-7000-8000-000000000012'), '카페 라떼', NULL);
+(UUID_TO_BIN('01a1dc74-bb00-7000-8000-000000000011'), '아메리카노', '/images/americano.png'),
+(UUID_TO_BIN('01a1dc74-bb00-7000-8000-000000000012'), '카페 라떼', '/images/latte.png');
 
 INSERT INTO recipe (recipe_id, menu_id, ingredient_id, consume_amount) VALUES
                                                                            (UUID_TO_BIN('01a1dc74-bb00-7000-8000-000000000021'), UUID_TO_BIN('01a1dc74-bb00-7000-8000-000000000011'), UUID_TO_BIN('01a1dc74-bb00-7000-8000-000000000001'), 12),
