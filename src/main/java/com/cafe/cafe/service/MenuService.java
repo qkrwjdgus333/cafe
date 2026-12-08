@@ -1,6 +1,9 @@
 package com.cafe.cafe.service;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,11 +30,17 @@ public class MenuService {
     public List<MenuResponse> getMenus() {
         
         List<Menu> menus = menuRepository.findAllByOrderByIdAsc();
+        if(menus.isEmpty()){
+            return List.of();
+        }
+
+        Map<UUID, List<Recipe>> recipesByMenuId = recipeRepository.findAllByMenuIn(menus).stream()
+                .collect(Collectors.groupingBy(recipe -> recipe.getMenu().getId()));
 
         List<MenuResponse> responses = new ArrayList<>();
 
         for(Menu menu : menus) {
-            List<Recipe> recipes = recipeRepository.findByMenu(menu);
+            List<Recipe> recipes = recipesByMenuId.getOrDefault(menu.getId(), List.of());
 
             if(recipes.isEmpty()){
                 log.warn("레시피가 없는 메뉴라 목록에서 제외합니다: {}", menu.getName());
@@ -42,9 +51,6 @@ public class MenuService {
 
             responses.add(MenuResponse.of(menu,recipeResponses));
         }
-
-        
-        
         return responses;
     }
 }
