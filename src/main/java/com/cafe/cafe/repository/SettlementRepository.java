@@ -10,5 +10,7 @@ import java.util.UUID;
 public interface SettlementRepository extends JpaRepository<Settlement, UUID> {
     Optional<Settlement> findTopByOrderBySettledAtDesc();
 
+    Optional<Settlement> findBySettlementDate(LocalDate settlementDate);
+
     boolean existsBySettlementDate(LocalDate settlementDate);
 }
