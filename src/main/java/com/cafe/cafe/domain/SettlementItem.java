@@ -22,6 +22,13 @@ import lombok.NoArgsConstructor;
 @Table(uniqueConstraints = @UniqueConstraint (columnNames = {"settlement_id", "menu_id", "takeout"}))
 public class SettlementItem {
 
+    SettlementItem(Settlement settlement, Menu menu, boolean takeout, int quantity) {
+        this.settlement = settlement;
+        this.menu = menu;
+        this.takeout = takeout;
+        this.quantity = quantity;
+    }
+
     @Id 
     @UuidGenerator (style = UuidGenerator.Style.VERSION_7)
     @Column(name = "settlement_item_id")
