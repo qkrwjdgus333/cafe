@@ -1,6 +1,6 @@
 // 02 마감 정산 판매량 입력
-// GET /api/menus 로 메뉴 카드를 그리고, 수량·날짜·포장 여부를 입력받는다.
-// 정산 저장(POST /api/settlements) 연결은 PR #6에서 한다.
+// GET /api/menus 로 메뉴 카드를 그리고, 수량·날짜·포장 여부를 입력받아
+// POST /api/settlements 로 저장한 뒤, 응답을 들고 03 결과 화면으로 이동한다.
 
 const MAX_QUANTITY = 9999;
 
@@ -19,11 +19,11 @@ const quantities = {};
 initDate();
 loadMenus();
 
-submitEl.addEventListener('click', () => {
-  const request = buildSettlementRequest();
-  console.log('POST /api/settlements 요청 바디(미리보기)', request);
-  submitHintEl.textContent = '정산 저장은 다음 단계(PR #6)에서 연결됩니다.';
-});
+const RESULT_KEY = 'settlementResult';
+const DEFAULT_HINT = '수량을 확인하고 반영해 주세요.';
+let submitting = false;
+
+submitEl.addEventListener('click', submitSettlement);
 
 // ----- 날짜 -----
 
@@ -164,7 +164,11 @@ function totalQuantity() {
 function updateSummary() {
   const total = totalQuantity();
   takeoutTitleEl.textContent = `전체 ${formatNumber(total)}잔을 포장으로 계산`;
-  submitEl.disabled = total === 0;
+  submitEl.disabled = submitting || total === 0;
+  if (!submitting) {
+    submitHintEl.classList.remove('error');
+    submitHintEl.textContent = DEFAULT_HINT;
+  }
 }
 
 // POST /api/settlements 요청 바디 (명세서 4장 형식)
@@ -174,4 +178,56 @@ function buildSettlementRequest() {
     takeout: takeoutEl.checked,
     items: Object.entries(quantities).map(([menuId, quantity]) => ({ menuId, quantity })),
   };
+}
+
+// ----- 정산 저장 -----
+
+async function submitSettlement() {
+  if (submitting) return;               // 버튼 연타로 요청이 두 번 가는 것 방지 (서버도 날짜 UNIQUE로 막음)
+  setSubmitting(true);
+
+  try {
+    const response = await fetch('/api/settlements', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(buildSettlementRequest()),
+    });
+
+    if (!response.ok) {
+      throw new Error(await errorMessage(response));
+    }
+
+    // 03 화면은 이 응답을 그대로 쓴다 (명세서: 추가 호출 X)
+    sessionStorage.setItem(RESULT_KEY, JSON.stringify(await response.json()));
+    window.location.href = '/settlement/result';
+  } catch (error) {
+    console.error(error);
+    showSubmitError(error.message);
+    setSubmitting(false);
+  }
+}
+
+// 서버 에러 응답에 message가 있으면 그걸, 없으면 기본 문구
+async function errorMessage(response) {
+  try {
+    const body = await response.json();
+    if (body && typeof body.message === 'string' && body.message) return body.message;
+  } catch (ignored) {
+    // JSON이 아닌 응답
+  }
+  return `정산에 실패했습니다. (HTTP ${response.status})`;
+}
+
+function setSubmitting(value) {
+  submitting = value;
+  submitEl.disabled = value || totalQuantity() === 0;
+  if (value) {
+    submitHintEl.classList.remove('error');
+    submitHintEl.textContent = '정산을 반영하고 있습니다...';
+  }
+}
+
+function showSubmitError(message) {
+  submitHintEl.classList.add('error');
+  submitHintEl.textContent = message || '정산에 실패했습니다. 잠시 후 다시 시도해 주세요.';
 }
