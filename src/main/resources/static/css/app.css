@@ -301,3 +301,67 @@ button.pill   { cursor: pointer; }
 button.primary-button { width: 100%; cursor: pointer; font-family: inherit; }
 .primary-button:disabled { background: #b8c4bd; border-color: #b8c4bd; cursor: not-allowed; }
 .submit-hint { font-size: 11px; color: #6c7771; text-align: center; }
+
+/* ===== 03 재고 차감 완료 및 부족 알림 ===== */
+.result-content { gap: 16px; }
+
+.completion {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 5px 0 2px;
+  text-align: center;
+}
+.success-symbol {
+  width: 60px; height: 60px;
+  border-radius: 30px;
+  background: #00704a;
+  display: flex; align-items: center; justify-content: center;
+}
+.success-symbol img { width: 30px; height: 30px; display: block; }
+.completion-copy { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.completion-title { font-size: 26px; font-weight: 700; }
+.completion-sub { font-size: 12px; color: #6c7771; }
+
+.alert-card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 20px;
+  background: #fff;
+  border: 2px solid #fff2e7;
+  border-radius: 18px;
+}
+.alert-card.ok { border-color: #eff5f1; }
+.alert-heading { display: flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 700; }
+.alert-heading img { width: 20px; height: 20px; display: block; }
+.alert-desc { font-size: 12px; color: #6c7771; }
+
+.shortage-item { display: flex; flex-direction: column; gap: 6px; }
+.shortage-item + .shortage-item { border-top: 1px solid #e3e9e5; margin-top: 12px; padding-top: 12px; }
+.shortage-name-line { display: flex; align-items: center; gap: 8px; }
+.shortage-name { font-size: 15px; font-weight: 700; }
+.shortage-amount-line { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.shortage-amount { font-size: 23px; font-weight: 700; color: #9b4d20; }
+.shortage-safe { font-size: 12px; color: #6c7771; }
+.shortage-lack { font-size: 12px; color: #9b4d20; }
+
+.guidance {
+  display: flex; align-items: flex-start; gap: 6px;
+  padding: 12px;
+  background: #fff2e7;
+  border-radius: 8px;
+  font-size: 11px; color: #9b4d20;
+}
+.guidance img { width: 16px; height: 16px; display: block; flex-shrink: 0; margin-top: 1px; }
+
+.next-actions { display: flex; flex-direction: column; gap: 8px; }
+.secondary-button {
+  height: 52px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: #fff;
+  border: 1px solid #e3e9e5;
+  border-radius: 12px;
+  color: #00704a;
+  font-size: 15px; font-weight: 700;
+  text-decoration: none;
+}
+.secondary-button img { width: 18px; height: 18px; display: block; }
+
+.submit-hint.error { color: #9b4d20; }
