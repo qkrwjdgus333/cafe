@@ -41,4 +41,12 @@ public class Ingredient {
     public StockStatus stockStatus(){
         return isShortage() ? StockStatus.SHORTAGE : StockStatus.NORMAL;
     }
+
+    public void decrease(int usedAmount) {
+        this.amount = Math.max(0, this.amount - usedAmount);
+    }
+
+    public int lackAmount() {
+        return this.safeAmount - this.amount;
+    }
 }
