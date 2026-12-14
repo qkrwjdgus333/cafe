@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>정산 결과 - 모아</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" th:href="@{/css/app.css}" href="/css/app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <div class="brand">
+      <div class="brand-symbol"><img th:src="@{/icons/sprout.svg}" src="/icons/sprout.svg" alt=""></div>
+      <span class="brand-name">모아</span>
+      <span class="pill pill-gray">체험 매장</span>
+    </div>
+  </header>
+
+  <!-- 정산 결과: 02 화면이 POST 응답을 sessionStorage에 넣고 이 페이지로 이동 (추가 API 호출 없음) -->
+  <main id="result" class="content result-content hidden">
+    <section class="completion">
+      <div class="success-symbol"><img th:src="@{/icons/check.svg}" src="/icons/check.svg" alt=""></div>
+      <div class="completion-copy">
+        <h1 class="completion-title">재고 차감 완료</h1>
+        <p id="completion-sub" class="completion-sub"></p>
+      </div>
+      <span class="pill pill-green">정산 완료</span>
+    </section>
+
+    <!-- 부족한 재료 카드: 부족 0종이면 .ok(초록 테두리)로 바뀜 -->
+    <section id="alert-card" class="alert-card">
+      <div class="alert-heading">
+        <img id="alert-icon" th:src="@{/icons/triangle-alert.svg}" src="/icons/triangle-alert.svg" alt="">
+        <span id="alert-title"></span>
+      </div>
+      <p id="alert-desc" class="alert-desc"></p>
+      <div id="shortage-list"></div>
+      <!-- 원두가 부족할 때만 보이는 고정 안내 문구 (명세서: 프론트 고정) -->
+      <div id="bean-guidance" class="guidance hidden">
+        <img th:src="@{/icons/info.svg}" src="/icons/info.svg" alt="">
+        <span>원두 1팩은 800 g입니다. 현재 잔량이 1팩 미만이니 보유 재고를 확인하세요.</span>
+      </div>
+    </section>
+
+    <div class="next-actions">
+      <a class="primary-button" th:href="@{/ingredients}" href="/ingredients">
+        재고 상세 보기
+        <img th:src="@{/icons/arrow-right.svg}" src="/icons/arrow-right.svg" alt="">
+      </a>
+      <a class="secondary-button" th:href="@{/}" href="/">
+        재고 현황
+        <img th:src="@{/icons/layout-dashboard-active.svg}" src="/icons/layout-dashboard-active.svg" alt="">
+      </a>
+    </div>
+  </main>
+
+  <!-- 결과 데이터가 없을 때 (주소로 바로 들어온 경우) -->
+  <main id="no-result" class="content hidden">
+    <p class="empty-message">표시할 정산 결과가 없습니다.</p>
+    <a class="primary-button" th:href="@{/settlement}" href="/settlement">
+      판매량 입력하러 가기
+      <img th:src="@{/icons/arrow-right.svg}" src="/icons/arrow-right.svg" alt="">
+    </a>
+  </main>
+
+  <nav class="nav">
+    <a class="nav-item" th:href="@{/}" href="/">
+      <img th:src="@{/icons/layout-dashboard.svg}" src="/icons/layout-dashboard.svg" alt="">
+      재고 현황
+    </a>
+    <a class="nav-item active" th:href="@{/settlement}" href="/settlement">
+      <img th:src="@{/icons/clipboard-check-active.svg}" src="/icons/clipboard-check-active.svg" alt="">
+      마감 정산
+    </a>
+    <a class="nav-item" th:href="@{/ingredients}" href="/ingredients">
+      <img th:src="@{/icons/package.svg}" src="/icons/package.svg" alt="">
+      재료 재고
+    </a>
+  </nav>
+</div>
+
+<script th:src="@{/js/common.js}" src="/js/common.js"></script>
+<script th:src="@{/js/settlement-result.js}" src="/js/settlement-result.js"></script>
+</body>
+</html>
