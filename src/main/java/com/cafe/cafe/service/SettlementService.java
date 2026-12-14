@@ -29,20 +29,19 @@ import com.cafe.cafe.repository.MenuRepository;
 import com.cafe.cafe.repository.RecipeRepository;
 import com.cafe.cafe.repository.SettlementRepository;
 
-
 import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
 @Transactional
 public class SettlementService {
-    
+
     private final MenuRepository menuRepository;
     private final RecipeRepository recipeRepository;
     private final IngredientRepository ingredientRepository;
     private final SettlementRepository settlementRepository;
 
-        public SettlementResponse settle(SettlementRequest request) {
+    public SettlementResponse settle(SettlementRequest request) {
 
         List<SettlementItemRequest> soldItems = request.items().stream()
                 .filter(item -> item.quantity() > 0)
@@ -68,8 +67,7 @@ public class SettlementService {
                 lines.add(new ConsumptionLine(
                         recipe.getIngredient().getId(),
                         recipe.getConsumeAmount(),
-                        item.quantity()
-                ));
+                        item.quantity()));
             }
             if (request.takeout()) {
                 takeoutCups += item.quantity();
@@ -121,7 +119,6 @@ public class SettlementService {
                 settlement.getSettledAt(),
                 used,
                 shortages.size(),
-                shortages
-        );
+                shortages);
     }
 }

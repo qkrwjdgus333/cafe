@@ -12,7 +12,7 @@ public record UsedIngredientResponse(
         int used,
         int after
 ) {
-    public static UsedIngredientResponse of(Ingredient ingredient, int before, int used) {    // ③
+    public static UsedIngredientResponse of(Ingredient ingredient, int before, int used) {
         return new UsedIngredientResponse(
                 ingredient.getId(),
                 ingredient.getName(),
