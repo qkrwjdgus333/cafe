@@ -34,4 +34,21 @@ public class Settlement {
 
     @OneToMany(mappedBy = "settlement", cascade = CascadeType.ALL)
     private List<SettlementItem> items = new ArrayList<>();
+
+
+    public static Settlement create(LocalDate settlementDate, LocalDateTime settledAt){
+    Settlement settlement = new Settlement();
+    settlement.settlementDate = settlementDate;
+    settlement.settledAt = settledAt;
+
+    return settlement;
+    }
+
+    public void addItem(Menu menu, boolean takeout, int quantity) {
+            SettlementItem item = new SettlementItem(this, menu, takeout, quantity);
+            this.items.add(item);
+    }
+
 }
+
+
