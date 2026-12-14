@@ -25,6 +25,15 @@ let submitting = false;
 
 submitEl.addEventListener('click', submitSettlement);
 
+// 정산 성공 후 뒤로가기로 돌아오면 브라우저가 이동 직전 상태(bfcache)를 그대로 복원해서
+// 버튼이 "반영 중"으로 잠긴 채 남는다. 복원됐을 때(persisted) 잠금과 안내 문구를 되돌린다.
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) {
+    setSubmitting(false);
+    updateSummary();
+  }
+});
+
 // ----- 날짜 -----
 
 function initDate() {

@@ -22,9 +22,8 @@ function readResult() {
 
 function render(data) {
   // "11월 3일 판매량 70잔 반영" = settlementDate + totalQuantity
-  const [, month, day] = data.settlementDate.split('-');
   document.getElementById('completion-sub').textContent =
-    `${Number(month)}월 ${Number(day)}일 판매량 ${formatNumber(data.totalQuantity)}잔 반영`;
+    `${formatKoreanMonthDay(data.settlementDate)} 판매량 ${formatNumber(data.totalQuantity)}잔 반영`;
 
   renderShortages(data.shortages);
   document.getElementById('result').classList.remove('hidden');
@@ -50,6 +49,7 @@ function renderShortages(shortages) {
   shortages.forEach((s) => list.appendChild(createShortageItem(s)));
 
   // 원두가 부족할 때만 원두 1팩 안내
+  // 명세서 고정: DB 재료명이 정확히 '원두'여야 한다. 이름이 바뀌면 에러 없이 안내만 사라진다 (common.js ICONS도 같은 전제)
   const beanShort = shortages.some((s) => s.ingredientName === '원두');
   document.getElementById('bean-guidance').classList.toggle('hidden', !beanShort);
 }

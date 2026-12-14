@@ -23,6 +23,12 @@ function formatMonthDay(date) {
   return `${month}.${day}`;
 }
 
+// "2026-11-03" → "11월 3일"
+function formatKoreanMonthDay(date) {
+  const [, month, day] = date.split('-');
+  return `${Number(month)}월 ${Number(day)}일`;
+}
+
 // "2026-11-02T21:00:00" → "11.02 21:00"
 function formatMonthDayTime(dateTime) {
   const [date, time] = dateTime.split('T');
