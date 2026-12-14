@@ -113,8 +113,6 @@ public class SettlementService {
             used.add(UsedIngredientResponse.of(ingredient, before, usedAmount));
         }
 
-        
-
         LocalDateTime settledAt = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
         Settlement settlement = Settlement.create(request.settlementDate(), settledAt);
         for (SettlementItemRequest item : soldItems) {
@@ -168,8 +166,7 @@ public class SettlementService {
         });
     }
 
-
-        private void checkMenusExist(List<UUID> menuIds, Map<UUID, Menu> menusById) {
+    private void checkMenusExist(List<UUID> menuIds, Map<UUID, Menu> menusById) {
         for (UUID menuId : menuIds) {
             if (!menusById.containsKey(menuId)) {
                 throw new BusinessException(ErrorCode.MENU_NOT_FOUND,
@@ -178,7 +175,7 @@ public class SettlementService {
         }
     }
 
-        private void checkRecipesSet(List<SettlementItemRequest> soldItems, Map<UUID, List<Recipe>> recipesByMenuId) {
+    private void checkRecipesSet(List<SettlementItemRequest> soldItems, Map<UUID, List<Recipe>> recipesByMenuId) {
         for (SettlementItemRequest item : soldItems) {
             if (!recipesByMenuId.containsKey(item.menuId())) {
                 throw new BusinessException(ErrorCode.RECIPE_NOT_SET,
@@ -186,6 +183,4 @@ public class SettlementService {
             }
         }
     }
-
-
 }
