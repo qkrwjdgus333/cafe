@@ -103,7 +103,8 @@ class StockConsumptionCalculatorTest {
         // then
         assertThat(result).isEmpty();
     }
-
+    @Test
+    @DisplayName("곱셈이 int 범위를 넘을 경우가 있으니 long으로  계산을 진행한다")
     void noOverflow(){
         // given
         List<ConsumptionLine> lines = List.of(new ConsumptionLine(BEAN, 10_000, 9_999));
