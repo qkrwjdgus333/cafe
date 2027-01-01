@@ -23,3 +23,7 @@ spring:
     time-zone: Asia/Seoul
     deserialization:
       accept-float-as-int: false
+
+logging:
+  level:
+    com.cafe.cafe.exception: debug
